@@ -1,0 +1,134 @@
+/* The Neighborhood Bakery - shared styles (mobile first) */
+:root {
+  --cream: #fff8ee;    /* page background */
+  --cocoa: #3b2416;    /* text and header */
+  --crust: #8b3e1e;    /* links, headings, buttons */
+  --wheat: #f0d9a8;    /* highlights and borders */
+  --heading-font: Georgia, "Times New Roman", serif;
+  --body-font: Verdana, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--cocoa);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, legend {
+  font-family: var(--heading-font);
+  color: var(--crust);
+  line-height: 1.25;
+}
+h1 { font-size: 1.8rem; margin: 0 0 1rem; }
+h2 { font-size: 1.4rem; margin-top: 0; }
+h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+
+a { color: var(--crust); }
+a:hover { color: var(--cocoa); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--crust);
+  outline-offset: 2px;
+}
+
+img, video { max-width: 100%; height: auto; border-radius: 8px; }
+audio { width: 100%; max-width: 30rem; }
+picture img { display: block; width: 100%; }
+
+/* Header and navigation */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--wheat);
+  text-align: center;
+}
+header p { margin: 0; font-family: var(--heading-font); font-style: italic; }
+nav { width: 100%; }
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+nav a {
+  display: block;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--cocoa);
+  font-weight: bold;
+  text-decoration: none;
+}
+nav a:hover { text-decoration: underline; }
+nav a[aria-current="page"] { background: var(--crust); color: var(--cream); }
+
+/* Content */
+main { max-width: 62rem; margin: 0 auto; padding: 1.25rem 1rem; }
+section, figure {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem;
+  border: 2px solid var(--wheat);
+  border-radius: 10px;
+}
+figcaption { font-style: italic; margin-top: 0.5rem; }
+.cards { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+.cards > section { margin: 0; }
+
+/* Form */
+fieldset {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 2px solid var(--crust);
+  border-radius: 8px;
+}
+legend { font-size: 1.15rem; padding: 0 0.5rem; }
+label { display: block; font-weight: bold; }
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--cocoa);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--cocoa);
+  font: inherit;
+}
+button {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--crust);
+  color: var(--cream);
+  font: bold 1rem var(--body-font);
+  cursor: pointer;
+}
+button:hover { background: var(--cocoa); }
+
+footer {
+  padding: 1rem;
+  background: var(--cocoa);
+  color: var(--cream);
+  text-align: center;
+}
+footer a { color: var(--wheat); }
+footer a:hover { color: var(--cream); }
+
+/* Larger screens */
+@media (min-width: 48rem) {
+  h1 { font-size: 2.4rem; }
+  nav ul { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .cards { flex-direction: row; align-items: stretch; }
+  .cards > * { flex: 1; }
+  button { width: auto; }
+  form input, form select { max-width: 28rem; }
+}
