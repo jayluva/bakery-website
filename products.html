@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Breads, pastries and cakes with price ranges. Pre-order for pickup.">
-  <title>Products | The Neighborhood Bakery</title>
+  <title>Products | North Star Bakery</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
-    <img src="bakery-logo_c.png" alt="The Neighborhood Bakery logo" width="150">
+    <img src="bakery-logo_c.png" alt="North Star Bakery logo" width="150">
     <p>Baked by hand for our neighbors</p>
     <nav aria-label="Main">
       <ul>
@@ -26,40 +27,50 @@
     <p>Prices are ranges and depend on size and ingredients. We do not take payments online. Please <a href="contact.html">send a pre-order request</a> and pay at pickup.</p>
 
     <figure>
-      <img src="bakery-signature-loaf_c.png" alt="Our Signature Loaf" width="500">
+      <img src="bakery-signature-loaf_c.png" alt="Round, dark, flour-dusted Signature Loaf wrapped in a cloth" width="500">
       <figcaption>Signature Loaf: our house bread, shaped by hand and baked fresh each morning.</figcaption>
     </figure>
+
+    <section id="preorder-list" aria-labelledby="list-heading">
+      <h2 id="list-heading">My Pre-Order List</h2>
+      <p id="list-status" role="status">Your list is empty. Use the "Add to my list" buttons below.</p>
+      <ul id="list-items"></ul>
+      <p><a href="contact.html">Continue to the pre-order form</a></p>
+      <button type="button" id="clear-list" hidden>Clear my list</button>
+    </section>
 
     <div class="cards">
     <section>
       <h2>Breads</h2>
-      <img src="bakery-bread_c.png" alt="Fresh bread from our bakery" width="500">
-      <h3>Signature Loaf</h3>
+      <img src="bakery-bread_c.png" alt="Crusty loaves of bread in a glass bakery case" width="500">
+      <h3 data-product="loaf">Signature Loaf</h3>
       <p>A crusty, slow-risen loaf for the family table. $7 to $10.</p>
-      <h3>Sandwich Breads and Rolls</h3>
+      <h3 data-product="rolls">Sandwich Breads and Rolls</h3>
       <p>Soft wheat, white and seeded choices for lunches and gatherings. $4 to $12.</p>
     </section>
 
     <section>
       <h2>Pastries</h2>
-      <h3>Croissants and Danishes</h3>
+      <h3 data-product="croissants">Croissants and Danishes</h3>
       <p>Buttery, layered pastries for a quick morning stop. $3 to $6.</p>
-      <h3>Muffins and Scones</h3>
+      <h3 data-product="cookies">Cookies</h3>
+      <p>Our featured fresh-baked cookies. $2 to $4.</p>
+      <h3 data-product="muffins">Muffins and Scones</h3>
       <p>Seasonal fruit and classic flavors. $3 to $5.</p>
     </section>
 
     <section>
       <h2>Cakes</h2>
-      <h3>Celebration Cakes</h3>
+      <h3 data-product="cake">Celebration Cakes</h3>
       <p>Layer cakes for birthdays and events, made to order. $30 to $85.</p>
-      <h3>Cupcakes</h3>
+      <h3 data-product="cupcakes">Cupcakes</h3>
       <p>Sold by the half dozen or dozen. $18 to $40.</p>
     </section>
     </div>
   </main>
 
   <footer>
-    <p>The Neighborhood Bakery, 123 Maple Street, Springfield</p>
+    <p>North Star Bakery, 123 Maple Street, Springfield</p>
     <p><a href="contact.html">Send a pre-order or question</a></p>
   </footer>
 </body>
